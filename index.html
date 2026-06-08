@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SCOTT — Cinematic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@700&display=swap');
+
+    :root {
+      --cinema-orange: #FF6B00;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .font-oswald {
+      font-family: 'Oswald', system-ui, -apple-system, sans-serif;
+      font-weight: 700;
+    }
+
+    .cinematic-orange {
+      color: #FF6B00;
+    }
+
+    /* Strong cinematic glow for the hero headline */
+    .hero-glow {
+      color: #FF6B00;
+      text-shadow:
+        0 0 10px rgba(255, 107, 0, 0.5),
+        0 0 20px rgba(255, 107, 0, 0.4),
+        0 0 40px rgba(255, 107, 0, 0.35),
+        0 0 70px rgba(255, 107, 0, 0.25),
+        0 0 110px rgba(255, 107, 0, 0.15);
+      letter-spacing: -6px;
+    }
+
+    /* Subtle vignette for cinematic depth */
+    .vignette {
+      background: radial-gradient(
+        circle at center,
+        transparent 35%,
+        rgba(0, 0, 0, 0.65) 78%,
+        rgba(0, 0, 0, 0.85) 92%
+      );
+      pointer-events: none;
+    }
+
+    /* Premium card styling */
+    .cinema-card {
+      transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), 
+                  box-shadow 0.4s cubic-bezier(0.23, 1, 0.32, 1),
+                  border-color 0.3s ease;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .cinema-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 25px 60px -15px rgb(0 0 0 / 0.5),
+                  0 10px 20px -5px rgb(0 0 0 / 0.4);
+      border-color: rgba(255, 107, 0, 0.25);
+    }
+
+    /* Elegant image hover */
+    .cinema-image {
+      transition: transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .cinema-card:hover .cinema-image {
+      transform: scale(1.08);
+    }
+
+    /* Smooth nav */
+    .nav-link {
+      position: relative;
+      transition: color 0.2s ease;
+    }
+
+    .nav-link:after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 1px;
+      bottom: -2px;
+      left: 0;
+      background-color: #FF6B00;
+      transition: width 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .nav-link:hover:after {
+      width: 100%;
+    }
+
+    /* Scroll indicator */
+    .scroll-indicator {
+      animation: gentle-bob 2.2s ease-in-out infinite;
+    }
+
+    @keyframes gentle-bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(6px); }
+    }
+
+    /* Premium button */
+    .premium-btn {
+      transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+      letter-spacing: 1px;
+    }
+
+    .premium-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 30px -10px rgba(255, 107, 0, 0.35);
+    }
+
+    .premium-btn-outline:hover {
+      background-color: #FF6B00;
+      color: #000000;
+      border-color: #FF6B00;
+    }
+
+    /* Subtle cinematic grain texture (very light) */
+    .cinematic-grain::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: 
+        linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+      background-size: 3px 3px;
+      pointer-events: none;
+      z-index: 1;
+      mix-blend-mode: screen;
+    }
+  </style>
+</head>
+<body class="bg-[#000000] text-white overflow-x-hidden">
+  <!-- Minimal Premium Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-[#000000]/90 backdrop-blur-lg border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-full bg-[#FF6B00] flex items-center justify-center">
+          <span class="font-oswald text-black text-sm tracking-[2px]">S</span>
+        </div>
+        <span class="font-oswald text-xl tracking-[3px]">SCOTT</span>
+      </div>
+      
+      <div class="hidden md:flex items-center gap-10 text-sm tracking-[1.5px] uppercase">
+        <a href="#story" class="nav-link text-white/80 hover:text-white">The Story</a>
+        <a href="#ritual" class="nav-link text-white/80 hover:text-white">The Ritual</a>
+        <a href="#legacy" class="nav-link text-white/80 hover:text-white">The Legacy</a>
+      </div>
+
+      <button 
+        onclick="document.getElementById('legacy').scrollIntoView({ behavior: 'smooth' })"
+        class="px-6 py-2.5 text-xs tracking-[2px] border border-white/30 hover:border-[#FF6B00] hover:text-[#FF6B00] transition-all duration-300 uppercase font-medium">
+        Enter
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <header class="relative min-h-screen flex items-center justify-center bg-[#000000] cinematic-grain">
+    <!-- Vignette overlay -->
+    <div class="absolute inset-0 vignette z-10"></div>
+    
+    <!-- Subtle radial accent glow behind content -->
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,#FF6B00_0%,transparent_50%)] opacity-[0.035] z-0"></div>
+
+    <div class="relative z-20 max-w-5xl mx-auto px-6 text-center pt-16">
+      <!-- Logo -->
+      <div class="mb-10 flex justify-center">
+        <div class="relative group">
+          <div class="absolute -inset-1 rounded-full bg-[#FF6B00] opacity-20 blur-2xl group-hover:opacity-30 transition-opacity duration-700"></div>
+          <div class="relative w-40 h-40 md:w-48 md:h-48 rounded-full overflow-hidden border-[6px] border-white/10 shadow-2xl ring-1 ring-white/10">
+            <!-- Placeholder logo image -->
+            <img 
+              src="https://picsum.photos/seed/scott-hotdog/600/600" 
+              alt="Cinematic portrait of Scott — a bold, larger-than-life figure with unmistakable presence, captured mid-bite of his signature hotdog under dramatic lighting"
+              class="w-full h-full object-cover scale-[1.15] transition-transform duration-700 group-hover:scale-[1.08]">
+          </div>
+          <!-- Subtle orange rim light -->
+          <div class="absolute inset-0 rounded-full border border-[#FF6B00]/40"></div>
+        </div>
+      </div>
+
+      <!-- Main Headline -->
+      <h1 class="font-oswald hero-glow text-[72px] md:text-[96px] lg:text-[120px] xl:text-[132px] leading-[0.82] tracking-[-6.5px] md:tracking-[-8px] mb-6">
+        SCOTT IS GAY
+      </h1>
+
+      <!-- Tagline -->
+      <p class="max-w-md mx-auto text-xl md:text-2xl tracking-[-0.3px] text-white/90 font-light mb-12">
+        One man. One mission.<br class="hidden md:block"> Infinite flavor.
+      </p>
+
+      <!-- CTAs -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <button 
+          onclick="document.getElementById('story').scrollIntoView({ behavior: 'smooth' })"
+          class="premium-btn group w-full sm:w-auto inline-flex items-center justify-center gap-3 px-10 py-4 bg-[#FF6B00] hover:bg-[#FF7A1A] text-black font-medium text-sm tracking-[2.5px] uppercase rounded-none transition-all active:scale-[0.985]">
+          BEGIN THE STORY
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.25" d="M14 5l7 7-7 7M5 12h14" />
+          </svg>
+        </button>
+        
+        <button 
+          onclick="document.getElementById('ritual').scrollIntoView({ behavior: 'smooth' })"
+          class="premium-btn premium-btn-outline w-full sm:w-auto inline-flex items-center justify-center gap-3 px-10 py-4 border border-white/30 hover:border-[#FF6B00] text-sm tracking-[2.5px] uppercase rounded-none transition-all">
+          THE RITUAL
+        </button>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 hidden md:block">
+      <div class="flex flex-col items-center gap-1.5 text-[10px] tracking-[3px] text-white/40">
+        <span>SCROLL</span>
+        <div class="scroll-indicator">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- THE STORY SECTION -->
+  <section id="story" class="max-w-4xl mx-auto px-6 pt-20 pb-24 border-t border-white/10">
+    <div class="text-center mb-16">
+      <div class="inline-block px-4 py-1 text-xs tracking-[3px] text-[#FF6B00] border border-[#FF6B00]/40 mb-5">CHAPTER I</div>
+      <h2 class="font-oswald text-6xl md:text-7xl tracking-[-2.5px]">The Story</h2>
+    </div>
+
+    <div class="max-w-3xl mx-auto">
+      <div class="space-y-8 text-[17px] leading-relaxed text-white/80">
+        <p>
+          In a world of carefully curated restraint, Scott moves with deliberate appetite. 
+          He does not ask permission. He does not temper his hunger.
+        </p>
+        <p>
+          Every bite is a declaration. Every moment at the table is a scene from a film 
+          only he could star in. The hotdog is not just food — it is the ritual, the anchor, 
+          the unapologetic truth.
+        </p>
+      </div>
+
+      <div class="mt-14 grid grid-cols-1 md:grid-cols-3 gap-px bg-white/10">
+        <div class="bg-[#000000] p-8">
+          <div class="font-oswald text-4xl tracking-tighter text-[#FF6B00] mb-2">17</div>
+          <div class="uppercase text-xs tracking-[2px] text-white/60">Years of Legend</div>
+        </div>
+        <div class="bg-[#000000] p-8">
+          <div class="font-oswald text-4xl tracking-tighter text-[#FF6B00] mb-2">1,284</div>
+          <div class="uppercase text-xs tracking-[2px] text-white/60">Hotdogs Consumed</div>
+        </div>
+        <div class="bg-[#000000] p-8">
+          <div class="font-oswald text-4xl tracking-tighter text-[#FF6B00] mb-2">∞</div>
+          <div class="uppercase text-xs tracking-[2px] text-white/60">Presence</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE RITUAL SECTION -->
+  <section id="ritual" class="bg-[#050505] py-20 border-y border-white/10">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="flex flex-col items-center text-center mb-14">
+        <div class="inline-block px-4 py-1 text-xs tracking-[3px] text-[#FF6B00] border border-[#FF6B00]/40 mb-5">CHAPTER II</div>
+        <h2 class="font-oswald text-6xl md:text-7xl tracking-[-2.5px]">The Ritual</h2>
+        <p class="mt-4 max-w-md text-white/70">Precision. Patience. Mustard.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Card 1 -->
+        <div class="cinema-card group bg-[#000000] overflow-hidden">
+          <div class="relative h-72 overflow-hidden">
+            <img 
+              src="https://picsum.photos/seed/ritual1/800/700" 
+              alt="Close-up of a perfectly grilled hotdog with glistening mustard, dramatic low-key cinematic lighting"
+              class="cinema-image w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-b from-black/20 via-black/30 to-black/70"></div>
+          </div>
+          <div class="p-8">
+            <div class="uppercase tracking-[2.5px] text-xs text-[#FF6B00] mb-3">01 — THE PREP</div>
+            <h3 class="font-oswald text-3xl tracking-[-1.2px] mb-3">The Selection</h3>
+            <p class="text-white/70 text-[15px] leading-relaxed">Only the finest casing. Only the right snap. Scott chooses with the eye of a director framing his final shot.</p>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="cinema-card group bg-[#000000] overflow-hidden">
+          <div class="relative h-72 overflow-hidden">
+            <img 
+              src="https://picsum.photos/seed/ritual2/800/700" 
+              alt="Dramatic shot of hands carefully applying condiments to a hotdog with intense focus and cinematic shadows"
+              class="cinema-image w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-b from-black/20 via-black/30 to-black/70"></div>
+          </div>
+          <div class="p-8">
+            <div class="uppercase tracking-[2.5px] text-xs text-[#FF6B00] mb-3">02 — THE BUILD</div>
+            <h3 class="font-oswald text-3xl tracking-[-1.2px] mb-3">The Composition</h3>
+            <p class="text-white/70 text-[15px] leading-relaxed">Mustard applied with intention. Bun toasted to the precise shade of memory. Nothing is accidental.</p>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="cinema-card group bg-[#000000] overflow-hidden">
+          <div class="relative h-72 overflow-hidden">
+            <img 
+              src="https://picsum.photos/seed/ritual3/800/700" 
+              alt="Cinematic wide shot of Scott seated at a simple table, hotdog in hand, bathed in rich dramatic light"
+              class="cinema-image w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-b from-black/20 via-black/30 to-black/70"></div>
+          </div>
+          <div class="p-8">
+            <div class="uppercase tracking-[2.5px] text-xs text-[#FF6B00] mb-3">03 — THE MOMENT</div>
+            <h3 class="font-oswald text-3xl tracking-[-1.2px] mb-3">The First Bite</h3>
+            <p class="text-white/70 text-[15px] leading-relaxed">Silence falls. Time slows. In this single, honest moment, the world narrows to flavor and conviction.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE LEGACY SECTION -->
+  <section id="legacy" class="max-w-4xl mx-auto px-6 py-24 text-center">
+    <div class="inline-block px-4 py-1 text-xs tracking-[3px] text-[#FF6B00] border border-[#FF6B00]/40 mb-6">FINAL CHAPTER</div>
+    
+    <h2 class="font-oswald text-6xl md:text-7xl tracking-[-2.5px] mb-8 leading-none">
+      Some men chase<br>greatness.<br>
+      <span class="cinematic-orange">Scott eats it.</span>
+    </h2>
+
+    <p class="max-w-lg mx-auto text-lg text-white/70 mb-12">
+      This is not a story about a hotdog.<br>
+      This is a story about a man who refuses to apologize for his appetite.
+    </p>
+
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <button 
+        onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+        class="premium-btn group inline-flex items-center justify-center gap-3 px-10 py-4 bg-[#FF6B00] hover:bg-[#FF7A1A] text-black font-medium text-sm tracking-[2.5px] uppercase">
+        RETURN TO THE TOP
+      </button>
+      <button 
+        class="premium-btn premium-btn-outline inline-flex items-center justify-center gap-3 px-10 py-4 border border-white/30 hover:border-[#FF6B00] text-sm tracking-[2.5px] uppercase transition-all">
+        DOWNLOAD THE MANIFESTO
+      </button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 py-10">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-y-4 text-xs tracking-[1.5px] text-white/50">
+      <div>© SCOTT — ALL RIGHTS RESERVED</div>
+      <div class="flex gap-8">
+        <span>EST. 2009</span>
+        <span>NEW YORK / LOS ANGELES</span>
+      </div>
+      <div>MADE FOR THOSE WHO KNOW</div>
+    </div>
+  </footer>
+
+  <script>
+    // Tailwind configuration
+    function initTailwind() {
+      document.documentElement.style.setProperty('--accent', '#FF6B00');
+    }
+
+    // Very subtle hero text pulse on load (cinematic breathing effect)
+    function initHeroEffects() {
+      const headline = document.querySelector('.hero-glow');
+      if (headline) {
+        setTimeout(() => {
+          headline.style.transition = 'text-shadow 3s ease-in-out';
+        }, 1200);
+      }
+    }
+
+    // Keyboard support for "Enter" key on hero CTA area
+    function initKeyboard() {
+      document.addEventListener('keydown', (e) => {
+        if (e.key === '/' && document.activeElement.tagName === 'BODY') {
+          e.preventDefault();
+          const story = document.getElementById('story');
+          if (story) story.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    }
+
+    // Boot
+    function init() {
+      initTailwind();
+      initHeroEffects();
+      initKeyboard();
+      
+      // Optional: console hint for developers
+      // console.log('%c[SCOTT] Premium cinematic site initialized.', 'color:#444');
+    }
+
+    window.onload = init;
+  </script>
+</body>
+</html>
